@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puma Speedcat | Vanz Store</title>
+  <link rel="stylesheet" href="shoes.css">
+</head>
+
+<body>
+  <!-- Cart Icon -->
+  <a href="cart.html" class="cart-icon">
+    <img src="img/keranjang.png" alt="Cart">
+    <span id="cart-count">0</span>
+  </a>
+
+  <!-- Header -->
+  <header>
+    <h1>Vanz Store</h1>
+  </header>
+
+  <!-- Product Section -->
+  <section class="product-section">
+    <div class="image-container">
+      <img src="img/pumaspeedcat.png" alt="Puma Speedcat">
+    </div>
+
+    <div class="product-info">
+      <h2>Puma Speedcat</h2>
+      <p>
+        The <strong>Puma Speedcat</strong> brings an iconic motorsport-inspired style with a sleek, aerodynamic design.  
+        Originally designed for the track, this shoe blends classic elegance with everyday wearability.
+      </p>
+      <p>
+        Crafted with soft suede and a flexible rubber sole, the Speedcat offers premium comfort  
+        and exceptional traction for daily use or semi-formal occasions.
+      </p>
+
+      <div class="specs">
+        <h4>Product Specifications:</h4>
+        <ul>
+          <li>Material: Premium suede upper</li>
+          <li>Color: Black and Grey</li>
+          <li>Sole: Flexible, anti-slip rubber</li>
+          <li>Design: Inspired by racing heritage</li>
+          <li>Available sizes: 38 – 45 EU</li>
+        </ul>
+      </div>
+
+      <p class="price">Price: Rp 1.699.000</p>
+
+      <div class="buttons">
+        <a href="index.html#casual" class="back-btn">← Back</a>
+        <button class="buy-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add-to-Cart Notification -->
+  <div id="cart-notification" class="cart-popup">
+    Puma Speedcat added to cart!
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Vanz. All rights reserved.</p>
+  </footer>
+
+  <!-- Image Zoom -->
+  <script>
+    const img = document.querySelector(".image-container img");
+    const container = document.querySelector(".image-container");
+    let zoom = 2.3;
+
+    container.addEventListener("mousemove", e => {
+      const { left, top, width, height } = container.getBoundingClientRect();
+      const x = ((e.pageX - left) / width) * 100;
+      const y = ((e.pageY - top) / height) * 100;
+      img.style.transformOrigin = `${x}% ${y}%`;
+      img.style.transform = `scale(${zoom})`;
+    });
+
+    container.addEventListener("mouseenter", () => {
+      img.style.transition = "transform 0.1s ease-out";
+      img.style.cursor = "zoom-in";
+    });
+
+    container.addEventListener("mouseleave", () => {
+      img.style.transition = "transform 0.3s ease-out";
+      img.style.transform = "scale(1)";
+      img.style.transformOrigin = "center center";
+    });
+  </script>
+
+  <!-- Cart System -->
+  <script src="cart.js"></script>
+  <script>
+    const addBtn = document.querySelector(".buy-btn");
+    const popup = document.getElementById("cart-notification");
+
+    addBtn.addEventListener("click", () => {
+      const product = {
+        name: "Puma Speedcat",
+        price: 1699000,
+        img: "img/pumaspeedcat.png"
+      };
+
+      addToCart(product);
+
+      // Show popup
+      popup.classList.add("show");
+      setTimeout(() => popup.classList.remove("show"), 2000);
+      updateCartCount();
+    });
+
+    updateCartCount();
+  </script>
+</body>
+</html>

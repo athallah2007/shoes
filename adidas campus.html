@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adidas Campus | Vanz Store</title>
+  <link rel="stylesheet" href="shoes.css">
+  <style>
+    /* Tambahan khusus halaman ini */
+    .cart-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: rgba(0, 0, 0, 0.9);
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px 28px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 9999;
+      font-weight: 600;
+      text-align: center;
+      font-size: 1em;
+    }
+
+    .cart-popup.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      animation: popupFade 2s ease forwards;
+    }
+
+    @keyframes popupFade {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      15% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+      85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cart Icon -->
+  <a href="cart.html" class="cart-icon">
+    <img src="img/keranjang.png" alt="Cart">
+    <span id="cart-count">0</span>
+  </a>
+
+  <!-- Header -->
+  <header>
+    <h1>Vanz Store</h1>
+  </header>
+
+  <!-- Product Section -->
+  <section class="product-section">
+    <div class="image-container">
+      <img src="img/adidascampus.png" alt="Adidas Campus">
+    </div>
+
+    <div class="product-info">
+      <h2>Adidas Campus</h2>
+      <p>
+        The <strong>Adidas Campus</strong> is a timeless sneaker that blends casual comfort with street-ready style.  
+        Featuring premium suede material and the iconic 3-Stripes, it’s designed for both versatility and everyday wear.
+      </p>
+      <p>
+        Originally a basketball classic, the Campus has evolved into a lifestyle staple loved across generations —  
+        simple, clean, and effortlessly cool.
+      </p>
+
+      <div class="specs">
+        <h4>Product Specifications:</h4>
+        <ul>
+          <li>Material: Premium Suede Upper</li>
+          <li>Color: Core Black / Cloud White</li>
+          <li>Sole: Rubber Cupsole</li>
+          <li>Design: Low-top casual sneaker</li>
+          <li>Available sizes: 38 – 46 EU</li>
+        </ul>
+      </div>
+
+      <p class="price">Price: Rp 1.800.000</p>
+
+      <div class="buttons">
+        <a href="index.html#casual" class="back-btn">← Back</a>
+        <button class="buy-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popup Notifikasi -->
+  <div id="cart-notification" class="cart-popup">
+    Adidas Campus added to cart!
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Vanz. All rights reserved.</p>
+  </footer>
+
+  <!-- Zoom Effect Script -->
+  <script>
+    const img = document.querySelector(".image-container img");
+    const container = document.querySelector(".image-container");
+    let zoom = 2.3;
+
+    container.addEventListener("mousemove", e => {
+      const { left, top, width, height } = container.getBoundingClientRect();
+      const x = ((e.pageX - left) / width) * 100;
+      const y = ((e.pageY - top) / height) * 100;
+      img.style.transformOrigin = `${x}% ${y}%`;
+      img.style.transform = `scale(${zoom})`;
+    });
+
+    container.addEventListener("mouseenter", () => {
+      img.style.transition = "transform 0.1s ease-out";
+      img.style.cursor = "zoom-in";
+    });
+
+    container.addEventListener("mouseleave", () => {
+      img.style.transition = "transform 0.3s ease-out";
+      img.style.transform = "scale(1)";
+      img.style.transformOrigin = "center center";
+    });
+  </script>
+
+  <!-- Cart System -->
+  <script src="cart.js"></script>
+  <script>
+    const addBtn = document.querySelector(".buy-btn");
+    const popup = document.getElementById("cart-notification");
+
+    addBtn.addEventListener("click", () => {
+      const product = {
+        name: "Adidas Campus",
+        price: 1800000,
+        img: "img/adidascampus.png"
+      };
+
+      addToCart(product);
+
+      // Tampilkan popup notifikasi
+      popup.classList.add("show");
+      setTimeout(() => popup.classList.remove("show"), 2000);
+
+      // Update jumlah di ikon keranjang
+      updateCartCount();
+    });
+
+    // Pastikan jumlah keranjang tampil saat halaman dibuka
+    updateCartCount();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Vanz Store</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === Navbar dan Tombol Keranjang === */
+    .navbar {
+      background: #000; /* Warna hitam pekat menyatu */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #aaa;
+    }
+
+    /* Tombol Keranjang */
+    .cart-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000; /* menyatu dengan navbar */
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+      box-shadow: none;
+    }
+
+    .cart-icon:hover {
+      background: #111; /* efek hover lembut */
+      transform: scale(1.05);
+    }
+
+    .cart-img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      filter: invert(1); /* jadi putih */
+    }
+
+    #cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #fff;
+      color: #000;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 50%;
+      padding: 2px 6px;
+      border: 1px solid #000;
+    }
+
+    /* Animasi fade-in untuk navbar */
+    .navbar {
+      animation: fadeInDown 0.6s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#running">Running</a></li>
+    <li><a href="#loafers">Loafers</a></li>
+    <li><a href="#casual">Casual</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <!-- Tombol Keranjang -->
+  <a href="cart.html" class="cart-icon">
+    <img src="img/keranjang.png" alt="Cart" class="cart-img">
+    <span id="cart-count">0</span>
+  </a>
+</nav>
+
+<!-- Modern Simple Home Section -->
+<section id="home" class="home-section">
+  <div class="home-overlay"></div>
+  <div class="home-content">
+    <h1>Welcome to <span>Vanz Store</span></h1>
+    <p>Discover the perfect blend of comfort, style, and performance.</p>
+    <div class="home-buttons">
+      <a href="#new-collection" class="btn-main">New Collection</a>
+      <a href="#about" class="btn-outline">About Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- New Collection -->
+<section id="new-collection" class="new-collection reveal">
+  <h2 class="section-title">New Collection</h2>
+  <p class="section-subtitle">
+    Discover the latest collection from Vanz Store—modern designs, exceptional comfort, and top-notch performance for every step.
+  </p>
+
+  <div class="collection-grid">
+    <div class="collection-item">
+      <a href="adidas ultra.html">
+        <img src="img/adidas ultra.png" alt="Adidas Ultraboost">
+        <div class="overlay">
+          <h3>Adidas Ultraboost</h3>
+          <p>Run faster with best performance.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="collection-item">
+      <a href="cavallero.html">
+        <img src="img/cavallero.png" alt="Cavallero Osvaldo">
+        <div class="overlay">
+          <h3>Cavallero Osvaldo</h3>
+          <p>Classic formal style for every occasion.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="collection-item">
+      <a href="adidas campus.html">
+        <img src="img/adidascampus.png" alt="Adidas Campus">
+        <div class="overlay">
+          <h3>Adidas Campus</h3>
+          <p>Look casual with iconic Adidas style.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Running Collection -->
+<section id="running" class="product-grid reveal">
+  <h2 style="grid-column: span 3; text-align:center;">Running Collection</h2>
+  <div class="product-card">
+    <a href="adidas ultra.html"><img src="img/adidas ultra.png" alt="Adidas Ultraboost"><h3>Adidas Ultraboost</h3></a>
+    <p>Rp 2.500.000</p>
+  </div>
+  <div class="product-card">
+    <a href="nike pegasus.html"><img src="img/nikepegasus.png" alt="Nike Pegasus"><h3>Nike Pegasus</h3></a>
+    <p>Rp 2.200.000</p>
+  </div>
+  <div class="product-card">
+    <a href="puma nitro.html"><img src="img/pumanitro.png" alt="Puma Nitro"><h3>Puma Nitro</h3></a>
+    <p>Rp 1.999.000</p>
+  </div>
+</section>
+
+<!-- Loafers Collection -->
+<section id="loafers" class="product-grid reveal">
+  <h2 style="grid-column: span 3; text-align:center;">Loafers Collection</h2>
+  <div class="product-card">
+    <a href="troy.html"><img src="img/troy.png" alt="Troy Synthetic Leather"><h3>Troy Synthetic Leather</h3></a>
+    <p>Rp 520.000</p>
+  </div>
+  <div class="product-card">
+    <a href="payless.html"><img src="img/loafers2.png" alt="Payless Dexter Mens Schooner"><h3>Payless Dexter Mens Schooner</h3></a>
+    <p>Rp 599.000</p>
+  </div>
+  <div class="product-card">
+    <a href="cavallero.html"><img src="img/cavallero.png" alt="Cavallero Osvaldo"><h3>Cavallero Osvaldo</h3></a>
+    <p>Rp 1.200.000</p>
+  </div>
+</section>
+
+<!-- Casual Collection -->
+<section id="casual" class="product-grid reveal">
+  <h2 style="grid-column: span 3; text-align:center;">Casual Collection</h2>
+  <div class="product-card">
+    <a href="speedcat.html"><img src="img/pumaspeedcat.png" alt="Puma Speedcat"><h3>Puma Speedcat</h3></a>
+    <p>Rp 1.699.000</p>
+  </div>
+  <div class="product-card">
+    <a href="nike air.html"><img src="img/nikeairforce.png" alt="Nike Air Casual"><h3>Nike Air Casual</h3></a>
+    <p>Rp 1.199.000</p>
+  </div>
+  <div class="product-card">
+    <a href="adidas campus.html"><img src="img/adidascampus.png" alt="Adidas Campus"><h3>Adidas Campus</h3></a>
+    <p>Rp 1.299.000</p>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="reveal" style="padding:80px 40px; background:#fff; text-align:center;">
+  <h2 style="font-size:2em; margin-bottom:50px;">About Us</h2>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:40px;max-width:1200px;margin:0 auto;">
+    <div style="flex:1 1 320px;max-width:360px;text-align:left;">
+      <h3>Our Story</h3>
+      <p>Vanz was born from a shared passion for footwear design and innovation. What began as a small online catalog project quickly evolved into a modern digital platform celebrating the artistry and performance of global footwear.</p>
+    </div>
+    <div style="flex:1 1 320px;max-width:360px;text-align:left;">
+      <h3>Our Mission</h3>
+      <p>Our mission is to help everyone find the perfect pair for every moment — from high-performance running shoes to sleek loafers and everyday sneakers.</p>
+    </div>
+    <div style="flex:1 1 320px;max-width:360px;text-align:left;">
+      <h3>Why Choose Vanz</h3>
+      <p>Vanz is designed not only to showcase premium brands, but also to help you discover products that fit your personality and lifestyle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+  <div class="contact-content">
+    <h2>Get in Touch</h2>
+    <p>Connect with us — we’re always ready to help!</p>
+    <div class="contact-links">
+      <a href="https://wa.me/6281234567890" target="_blank" class="contact-btn whatsapp">
+        <img src="img/wa.png" alt="WhatsApp"> WhatsApp
+      </a>
+      <a href="https://instagram.com/vanz_official" target="_blank" class="contact-btn instagram">
+        <img src="img/instagram.png" alt="Instagram"> Instagram
+      </a>
+      <a href="mailto:support@vanz.com" class="contact-btn email">
+        <img src="img/gmail.png" alt="Email"> Email
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Vanz. All rights reserved.</p>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+  document.querySelectorAll('.navbar a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      if (this.getAttribute('href').startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  function revealOnScroll() {
+    const reveals = document.querySelectorAll('.reveal');
+    for (let i = 0; i < reveals.length; i++) {
+      const windowHeight = window.innerHeight;
+      const revealTop = reveals[i].getBoundingClientRect().top;
+      const revealPoint = 100;
+      if (revealTop < windowHeight - revealPoint) reveals[i].classList.add('active');
+      else reveals[i].classList.remove('active');
+    }
+  }
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+
+  // Klik tombol keranjang → buka cart.html
+  document.addEventListener("DOMContentLoaded", function() {
+    const cartIcon = document.querySelector(".cart-icon");
+    if (cartIcon) {
+      cartIcon.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.location.href = "cart.html";
+      });
+    }
+  });
+</script>
+</body>
+</html>

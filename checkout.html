@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Checkout | Vanz Store</title>
+<link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+<button class="back-btn" onclick="location.href='cart.html'">← Back</button>
+
+<div class="checkout-container">
+  <h1>Checkout</h1>
+  <p class="subtitle">Please fill in your details to complete your order.</p>
+
+  <div class="checkout-content">
+    <form id="checkout-form" class="checkout-form">
+      <h2>Shipping Details</h2>
+      <label>Full Name</label><input id="fullname" required>
+      <label>Email</label><input id="email" type="email" required>
+      <label>Phone</label><input id="phone" required>
+      <label>Province</label><select id="province" required><option value="">-- Select Province --</option></select>
+      <label>Address Detail</label><textarea id="address" required></textarea>
+      <label>Postal Code</label><input id="postal" required>
+
+      <h2>Payment Methods</h2>
+      <div class="payment-methods">
+
+        <!-- Indomaret -->
+        <label class="payment-option">
+          <div class="payment-left">
+            <img src="img/indomaret.png" class="pay-logo"> Indomaret
+          </div>
+          <input type="radio" name="payment" value="indomaret">
+        </label>
+
+        <!-- Alfamart -->
+        <label class="payment-option">
+          <div class="payment-left">
+            <img src="img/alfamart.png" class="pay-logo"> Alfamart
+          </div>
+          <input type="radio" name="payment" value="alfamart">
+        </label>
+
+        <!-- Virtual Account -->
+        <label class="payment-option" id="va-option">
+          <div class="payment-left">
+            <img src="img/VA.png" class="pay-logo"> Virtual Account 
+          </div>
+          <input type="radio" name="payment" value="va">
+        </label>
+
+        <!-- Dropdown bank muncul otomatis -->
+        <div class="bank-dropdown" id="bankDropdown">
+          <select id="bankSelectVA">
+            <option value="">Select Bank</option>
+            <option value="BCA">BCA (Bank Central Asia)</option>
+            <option value="BNI">BNI (Bank Negara Indonesia)</option>
+            <option value="BRI">BRI (Bank Rakyat Indonesia)</option>
+            <option value="Mandiri">Mandiri</option>
+            <option value="CIMB">CIMB Niaga</option>
+            <option value="Permata">Permata</option>
+            <option value="Danamon">Danamon</option>
+            <option value="BTN">BTN</option>
+          </select>
+        </div>
+
+        <!-- E-wallet -->
+        <label class="payment-option">
+          <div class="payment-left">
+            <img src="img/OVO.png" class="pay-logo"> OVO
+          </div>
+          <input type="radio" name="payment" value="ovo">
+        </label>
+
+        <label class="payment-option">
+          <div class="payment-left">
+            <img src="img/Dana.png" class="pay-logo"> DANA
+          </div>
+          <input type="radio" name="payment" value="dana">
+        </label>
+
+        <label class="payment-option">
+          <div class="payment-left">
+            <img src="img/GoPay.png" class="pay-logo"> GoPay
+          </div>
+          <input type="radio" name="payment" value="gopay">
+        </label>
+
+        <label class="payment-option">
+          <div class="payment-left">
+            <img src="img/QRIS.png" class="pay-logo"> QRIS
+          </div>
+          <input type="radio" name="payment" value="qris">
+        </label>
+
+        <!-- COD -->
+        <label class="payment-option">
+          <div class="payment-left">
+            <img src="img/Cash On Delivery.png" class="pay-logo"> Cash on Delivery (COD)
+          </div>
+          <input type="radio" name="payment" value="cod">
+        </label>
+
+      </div>
+    </form>
+
+    <!-- Order Summary -->
+    <div class="checkout-summary">
+      <h2>Order Summary</h2>
+      <div class="summary-item"><span>Subtotal</span><span id="checkout-subtotal">Rp 0</span></div>
+      <div class="summary-item"><span>Shipping</span><span id="shipping-cost">Rp 0</span></div>
+      <hr>
+      <div class="summary-total"><span>Total</span><span id="checkout-total">Rp 0</span></div>
+      <button form="checkout-form" class="btn-checkout">Place Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- Popup -->
+<div id="paymentPopup" class="modal-overlay">
+  <div class="modal">
+    <h2 id="modalTitle">Payment Confirmation</h2>
+    <div id="paymentDesc"></div>
+    <div id="paymentContent"></div>
+    <div class="modal-buttons">
+      <button class="change-btn" onclick="changePayment()">Change Method</button>
+      <button class="close-btn" onclick="closePopup()">Finish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* === Province list === */
+const provinces=[
+"Aceh","Bali","Banten","Bengkulu","DI Yogyakarta","DKI Jakarta","Gorontalo","Jambi",
+"Jawa Barat","Jawa Tengah","Jawa Timur","Kalimantan Barat","Kalimantan Selatan","Kalimantan Tengah",
+"Kalimantan Timur","Kalimantan Utara","Kepulauan Bangka Belitung","Kepulauan Riau","Lampung",
+"Maluku","Maluku Utara","Nusa Tenggara Barat","Nusa Tenggara Timur","Papua","Papua Barat",
+"Papua Barat Daya","Papua Pegunungan","Papua Selatan","Papua Tengah","Riau","Sulawesi Barat",
+"Sulawesi Selatan","Sulawesi Tengah","Sulawesi Tenggara","Sulawesi Utara","Sumatera Barat",
+"Sumatera Selatan","Sumatera Utara"
+];
+const provSel=document.getElementById("province");
+provinces.sort().forEach(p=>{
+  let o=document.createElement("option");
+  o.value=p; o.textContent=p;
+  provSel.appendChild(o);
+});
+
+/* === Virtual Account Dropdown Control === */
+const vaRadio=document.querySelector('#va-option input');
+const bankDropdown=document.getElementById('bankDropdown');
+document.querySelectorAll('input[name="payment"]').forEach(r=>{
+  r.addEventListener('change',()=>{
+    if(r.value==="va"){
+      bankDropdown.classList.add('show');
+    } else {
+      bankDropdown.classList.remove('show');
+    }
+  });
+});
+
+/* === Shipping Cost === */
+const shippingByIsland={
+"Jawa":20000,"Sumatera":25000,"Kalimantan":30000,"Sulawesi":35000,"Bali":20000,
+"Nusa Tenggara":35000,"Maluku":40000,"Papua":50000
+};
+function getIsland(p){
+const map={
+"Jawa":["Banten","DI Yogyakarta","DKI Jakarta","Jawa Barat","Jawa Tengah","Jawa Timur"],
+"Sumatera":["Aceh","Bengkulu","Jambi","Lampung","Riau","Sumatera Barat","Sumatera Selatan","Sumatera Utara","Kepulauan Riau","Kepulauan Bangka Belitung"],
+"Kalimantan":["Kalimantan Barat","Kalimantan Selatan","Kalimantan Tengah","Kalimantan Timur","Kalimantan Utara"],
+"Sulawesi":["Sulawesi Barat","Sulawesi Selatan","Sulawesi Tengah","Sulawesi Tenggara","Sulawesi Utara","Gorontalo"],
+"Bali":["Bali"],"Nusa Tenggara":["Nusa Tenggara Barat","Nusa Tenggara Timur"],
+"Maluku":["Maluku","Maluku Utara"],
+"Papua":["Papua","Papua Barat","Papua Barat Daya","Papua Pegunungan","Papua Selatan","Papua Tengah"]
+};
+return Object.keys(map).find(k=>map[k].includes(p))||null;
+}
+provSel.addEventListener("change",()=>{
+const island=getIsland(provSel.value);
+const cost=shippingByIsland[island]||0;
+document.getElementById("shipping-cost").textContent="Rp "+cost.toLocaleString("id-ID");
+const subtotal=parseInt(localStorage.getItem("cartTotal")||0);
+const total=subtotal+cost;
+document.getElementById("checkout-total").textContent="Rp "+total.toLocaleString("id-ID");
+});
+
+/* === Payment Logic === */
+const subtotal=parseInt(localStorage.getItem("cartTotal")||0);
+document.getElementById("checkout-subtotal").textContent="Rp "+subtotal.toLocaleString("id-ID");
+document.getElementById("checkout-total").textContent="Rp "+subtotal.toLocaleString("id-ID");
+
+document.getElementById("checkout-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  const method=document.querySelector("input[name='payment']:checked");
+  if(!method){alert("Please select a payment method.");return;}
+  const popup=document.getElementById("paymentPopup");
+  const desc=document.getElementById("paymentDesc");
+  const content=document.getElementById("paymentContent");
+
+  let html="";
+  if(method.value==="va"){
+    const bank=document.getElementById("bankSelectVA").value || "BCA";
+    const vaCode="88"+Math.floor(Math.random()*10000000000);
+    desc.innerHTML=`Use this Virtual Account to complete your payment.`;
+    html=`<div class='qr-container'><p><strong>${bank}</strong> Virtual Account</p><div class='payment-code'>${vaCode}</div></div>`;
+  } else if(["ovo","dana","gopay","qris"].includes(method.value)){
+    const qrid="QRIS-VANZ-"+Math.floor(Math.random()*10000000);
+    desc.innerHTML=`Scan this QR code with <strong>${method.value.toUpperCase()}</strong>.`;
+    html=`<div class='qr-container'><img src='https://api.qrserver.com/v1/create-qr-code/?data=${qrid}&size=200x200' class='qr-img'><div class='payment-code'>${qrid}</div></div>`;
+  } else if(["indomaret","alfamart"].includes(method.value)){
+    const code=(method.value==="indomaret"?"INDO-":"ALFA-")+Math.floor(100000000+Math.random()*900000000);
+    desc.innerHTML=`Show this payment code to the cashier.`;
+    html=`<div class='qr-container'><div class='payment-code'>${code}</div></div>`;
+  } else {
+    desc.innerHTML=`Your order has been placed successfully.`;
+    html=`<div class='qr-container'><p>Payment will be made upon delivery.</p></div>`;
+  }
+
+  content.innerHTML=html;
+  popup.classList.add("show");
+});
+
+function closePopup(){
+  document.getElementById("paymentPopup").classList.remove("show");
+  setTimeout(()=>location.href="index.html",1000);
+}
+function changePayment(){
+  document.getElementById("paymentPopup").classList.remove("show");
+}
+</script>
+
+</body>
+</html>

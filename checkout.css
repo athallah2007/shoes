@@ -1,0 +1,302 @@
+/* === GLOBAL === */
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f5f5f5;
+  margin: 0;
+  color: #111;
+}
+.back-btn {
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  padding: 8px 18px;
+  border-radius: 6px;
+  margin: 20px 30px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.back-btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* === MAIN CONTAINER === */
+.checkout-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+h1 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 5px;
+  color: #000;
+}
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
+}
+.checkout-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.checkout-form {
+  flex: 1;
+  min-width: 300px;
+}
+label {
+  display: block;
+  margin: 8px 0 5px;
+  font-size: 14px;
+  color: #333;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.3s;
+  background: #fff;
+  color: #000;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #000;
+  outline: none;
+}
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* === PAYMENT SECTION === */
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Tombol metode pembayaran */
+.payment-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.payment-option:hover {
+  background: #f0f0f0;
+}
+
+/* Logo di kiri */
+.payment-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pay-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Radio di kanan */
+.payment-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #000;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+/* === BANK LIST (Animated dropdown) === */
+.bank-list {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.4s ease;
+  margin-left: 10px;
+}
+.bank-list.show {
+  max-height: 300px;
+  opacity: 1;
+  transform: translateY(0);
+}
+.bank-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  cursor: pointer;
+  color: #555;
+  transition: 0.3s;
+}
+.bank-option img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.bank-option:hover {
+  color: #000;
+  transform: translateX(5px);
+}
+
+/* === BANK SELECT (dropdown tambahan) === */
+.bank-dropdown {
+  margin-left: 10px;
+  margin-top: 10px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-10px);
+  transition: all 0.4s ease;
+}
+.bank-dropdown.show {
+  max-height: 120px;
+  opacity: 1;
+  transform: translateY(0);
+}
+.bank-dropdown select {
+  width: 95%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+  font-size: 14px;
+}
+
+/* === SUMMARY === */
+.checkout-summary {
+  flex: 0.8;
+  min-width: 280px;
+  background: #fafafa;
+  padding: 25px 30px;
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.summary-item, .summary-total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+.summary-total span:last-child {
+  font-weight: 700;
+  font-size: 17px;
+  color: #000;
+}
+.btn-checkout {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-checkout:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+
+/* === POPUP === */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  z-index: 999;
+}
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal {
+  background: #fff;
+  color: #000;
+  padding: 30px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,0,0,0.2);
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.qr-container {
+  margin: 20px auto;
+  border: 1px solid #000;
+  padding: 20px;
+  border-radius: 10px;
+  width: fit-content;
+}
+.qr-img {
+  width: 200px;
+  display: block;
+  margin: auto;
+  filter: grayscale(100%);
+}
+.payment-code {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.modal-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+button.close-btn, button.change-btn {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+button.change-btn {
+  background: #555;
+}
+button.change-btn:hover, button.close-btn:hover {
+  opacity: 0.8;
+}
+
+/* === RESPONSIVE === */
+@media(max-width:768px){
+  .checkout-content {
+    flex-direction: column;
+  }
+  .payment-option {
+    flex-direction: row;
+    align-items: center;
+  }
+}

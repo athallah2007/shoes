@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puma Nitro | Vanz Store</title>
+  <link rel="stylesheet" href="shoes.css">
+  <style>
+    /* Tombol seragam */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .buttons a,
+    .buttons button {
+      flex: 1;
+      text-align: center;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 25px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1em;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .buttons a:hover,
+    .buttons button:hover {
+      background: #333;
+      transform: translateY(-2px);
+    }
+
+    /* Cart Icon */
+    .cart-icon {
+      position: fixed;
+      top: 20px;
+      right: 30px;
+      z-index: 1000;
+    }
+
+    .cart-icon img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 3px rgba(0,0,0,0.2));
+    }
+
+    #cart-count {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background: #000;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.8em;
+      border-radius: 5px;
+      padding: 2px 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Notifikasi animasi Add to Cart */
+    .cart-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: rgba(0, 0, 0, 0.9);
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px 28px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 9999;
+      font-weight: 600;
+      text-align: center;
+      font-size: 1em;
+    }
+
+    .cart-popup.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      animation: popupFade 2s ease forwards;
+    }
+
+    @keyframes popupFade {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      15% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+      85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cart Icon -->
+  <a href="cart.html" class="cart-icon">
+    <img src="img/keranjang.png" alt="Cart">
+    <span id="cart-count">0</span>
+  </a>
+
+  <!-- Header -->
+  <header>
+    <h1>Vanz Store</h1>
+  </header>
+
+  <!-- Product Section -->
+  <section class="product-section">
+    <div class="image-container">
+      <img src="img/pumanitro.png" alt="Puma Nitro">
+    </div>
+
+    <div class="product-info">
+      <h2>Puma Nitro</h2>
+      <p>
+        The <strong>Puma Nitro</strong> is engineered for runners seeking a perfect balance of performance,  
+        comfort, and style. Featuring PUMA’s advanced NITRO foam technology, this shoe provides  
+        responsive cushioning and exceptional energy return in every stride.
+      </p>
+      <p>
+        With a lightweight, breathable mesh upper and durable PUMAGRIP outsole, the Nitro ensures  
+        stability and grip on every surface — perfect for both training and long-distance running.
+      </p>
+
+      <div class="specs">
+        <h4>Product Specifications:</h4>
+        <ul>
+          <li>Material: Engineered mesh upper</li>
+          <li>Color: Electric Blue / White</li>
+          <li>Sole: NITRO foam midsole with PUMAGRIP outsole</li>
+          <li>Design: Lightweight, high-performance running shoe</li>
+          <li>Available sizes: 38 – 46 EU</li>
+        </ul>
+      </div>
+
+      <p class="price">Price: Rp 1.999.000</p>
+
+      <div class="buttons">
+        <a href="index.html#running" class="back-btn">← Back</a>
+        <button class="buy-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notifikasi -->
+  <div id="cart-notification" class="cart-popup">
+    Puma Nitro added to cart!
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Vanz. All rights reserved.</p>
+  </footer>
+
+  <!-- Zoom Script -->
+  <script>
+    const img = document.querySelector(".image-container img");
+    const container = document.querySelector(".image-container");
+    let zoom = 2.3;
+
+    container.addEventListener("mousemove", e => {
+      const { left, top, width, height } = container.getBoundingClientRect();
+      const x = ((e.pageX - left) / width) * 100;
+      const y = ((e.pageY - top) / height) * 100;
+      img.style.transformOrigin = `${x}% ${y}%`;
+      img.style.transform = `scale(${zoom})`;
+    });
+
+    container.addEventListener("mouseenter", () => {
+      img.style.transition = "transform 0.1s ease-out";
+      img.style.cursor = "zoom-in";
+    });
+
+    container.addEventListener("mouseleave", () => {
+      img.style.transition = "transform 0.3s ease-out";
+      img.style.transform = "scale(1)";
+      img.style.transformOrigin = "center center";
+    });
+  </script>
+
+  <!-- Cart Script -->
+  <script src="cart.js"></script>
+  <script>
+    const addBtn = document.querySelector(".buy-btn");
+    const popup = document.getElementById("cart-notification");
+
+    addBtn.addEventListener("click", () => {
+      const product = {
+        name: "Puma Nitro",
+        price: 1999000,
+        img: "img/pumanitro.png"
+      };
+
+      addToCart(product);
+
+      popup.classList.add("show");
+      setTimeout(() => popup.classList.remove("show"), 2000);
+      updateCartCount();
+    });
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const count = document.getElementById("cart-count");
+      count.textContent = cart.length > 0 ? cart.length : "0";
+    }
+
+    updateCartCount();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troy Synthetic Leather | Vanz Store</title>
+  <link rel="stylesheet" href="shoes.css">
+</head>
+
+<body>
+  <!-- Cart Icon -->
+  <a href="cart.html" class="cart-icon">
+    <img src="img/keranjang.png" alt="Cart">
+    <span id="cart-count">0</span>
+  </a>
+
+  <!-- Header -->
+  <header>
+    <h1>Vanz Store</h1>
+  </header>
+
+  <!-- Product Section -->
+  <section class="product-section">
+    <div class="image-container">
+      <img src="img/troy.png" alt="Troy Synthetic Leather">
+    </div>
+
+    <div class="product-info">
+      <h2>Troy Synthetic Leather</h2>
+      <p>
+        The <strong>Troy Synthetic Leather</strong> loafers bring refined simplicity and modern elegance to your formal collection.  
+        Designed with a sleek silhouette, these shoes offer style and versatility perfect for work or special occasions.
+      </p>
+      <p>
+        Crafted with premium synthetic leather and cushioned insole, they ensure all-day comfort and durability.  
+        Their minimalist design fits perfectly for any semi-formal or professional outfit.
+      </p>
+
+      <div class="specs">
+        <h4>Product Specifications:</h4>
+        <ul>
+          <li>Material: High-quality synthetic leather</li>
+          <li>Color: Espresso Brown</li>
+          <li>Sole: Anti-slip rubber outsole</li>
+          <li>Style: Classic slip-on design</li>
+          <li>Available sizes: 39 – 45 EU</li>
+        </ul>
+      </div>
+
+      <p class="price">Price: Rp 520.000</p>
+
+      <div class="buttons">
+        <a href="index.html#loafers" class="back-btn">← Back</a>
+        <button class="buy-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add-to-Cart Notification -->
+  <div id="cart-notification" class="cart-popup">
+    Troy Synthetic Leather added to cart!
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Vanz. All rights reserved.</p>
+  </footer>
+
+  <!-- Image Zoom -->
+  <script>
+    const img = document.querySelector(".image-container img");
+    const container = document.querySelector(".image-container");
+    let zoom = 2.3;
+
+    container.addEventListener("mousemove", e => {
+      const { left, top, width, height } = container.getBoundingClientRect();
+      const x = ((e.pageX - left) / width) * 100;
+      const y = ((e.pageY - top) / height) * 100;
+      img.style.transformOrigin = `${x}% ${y}%`;
+      img.style.transform = `scale(${zoom})`;
+    });
+
+    container.addEventListener("mouseenter", () => {
+      img.style.transition = "transform 0.1s ease-out";
+      img.style.cursor = "zoom-in";
+    });
+
+    container.addEventListener("mouseleave", () => {
+      img.style.transition = "transform 0.3s ease-out";
+      img.style.transform = "scale(1)";
+      img.style.transformOrigin = "center center";
+    });
+  </script>
+
+  <!-- Cart System -->
+  <script src="cart.js"></script>
+  <script>
+    const addBtn = document.querySelector(".buy-btn");
+    const popup = document.getElementById("cart-notification");
+
+    addBtn.addEventListener("click", () => {
+      const product = {
+        name: "Troy Synthetic Leather",
+        price: 520000,
+        img: "img/troy.png"
+      };
+
+      addToCart(product);
+
+      // Show popup
+      popup.classList.add("show");
+      setTimeout(() => popup.classList.remove("show"), 2000);
+      updateCartCount();
+    });
+
+    updateCartCount();
+  </script>
+</body>
+</html>
